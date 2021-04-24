@@ -124,5 +124,5 @@ def greeting(*args):
 If the command type is not defined on the command, it inherits the type of it's parent namespace.
 
 
-## [Custom Scripts](./custom_command_type.md)
+## [Custom Command Types](Custom-Command-Types)
 

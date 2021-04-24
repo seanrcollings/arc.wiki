@@ -1,16 +1,36 @@
-# Commands
-This page will go over the the ins and outs of the commands / subcommand API.
+In general, everything you interact with in ARC is a Command object instance
 
-# Creating a Namespace
-At it's core, ARC centers around creating Command namespaces
+```py
+from arc import CLI, namespace
+
+cli = CLI() # this is a Command
+ns = namespace("namespace") # this is a Command
+
+@cli.command()
+def cool_command(): # This is a Command
+    print("hi there")
+
+@ns.subcommand()
+def cool_subcommand(): # This is a Command
+    print('hello again :)')
+```
+The differences between these types of Command objects are as follows:
+- `CLI` cannot be executed on it's own and just acts as a top level namespace for other commands to be installed into, along with providing some additional functionality (autolading, autocompletions, etc...)
+- `namespace` commands are not executable by default, but can become executable with the `@ns.base` decorator. They are used to (as their name implies) namespace other commands.
+- `@cli.command` & `@ns.subcommand` Commands are where the meat of your tool's code will reside.
+
+Note that all three command types can hold subcommands. Each of these are gone into more depth below.
+
+# Namespaces
+`arc.namespace` is a function used to create a new `Command` namespace.
 ```py x
 from arc import namespace
 
 foo = namespace("foo")
 ```
 
-## Creating a Command
-Commands are created using Python decorators. A function becomes a command using the `foo.command()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used. This will be the name used to execute the command.
+## Adding commands
+Commands can then be installed onto that namespace. Commands are created using Python decorators. A function becomes a command using the `foo.command()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used. This will be the name used to execute the command.
 
 ```py x
 @foo.subcommand()
@@ -23,7 +43,6 @@ To run the command, you can pass it into the `run` function exported by ARC
 ```py x
 run(foo)
 ```
-We'll get into the other things that the `run` function can do for you later
 
 ## Putting it together
 ```py
@@ -73,7 +92,7 @@ Good evening good sir!
 
 Each level of nesting from the namespace that was ran needs to be fully qualified. Since the `night` command is in the namespace of `hello` which is in turn in the namespace of `foo` (the top level namespace) then the command is ran with `hello:night`. If we added another command in the `hello` namespace called `bar` it could be called with `hello:bar`. If we added it in the `night` namespace, it would be called with `hello:night:bar`
 
-That's about all there is to it! You could add another command nested in the `hello` namespace, or another deeply nested command under the `night` namespace. There really is no hard limit to how far commands can be nested, but I would recommend to stick to 3 or fewer. Namespaces should be used to indicate that commands show some relation to each other, but serve a different function. If you need to modify the way a single command behaves, use [args and flags](../args_and_flags.md) for that.
+That's about all there is to it! You could add another command nested in the `hello` namespace, or another deeply nested command under the `night` namespace. There really is no hard limit to how far commands can be nested, but I would recommend to stick to 3 or fewer. Namespaces should be used to indicate that commands show some relation to each other, but serve a different function. If you need to modify the way a single command behaves, use [Arguments and Flags](Arguments-And-Flags) for that.
 
 # What's the CLI object about then?
 If you've read the README or getting started, you would have seen a `CLI` object being used to make commands. The CLI object essentially acts as a "top level namespace" for your tool and a convenience wrapper around calling the `run` function. We could use the CLI to rewrite the previous example as follows:
@@ -140,7 +159,7 @@ We could then run the create function like so:
 ```
 $ python3 cli.py db:create
 ```
-
+## Namespacing Details
 You may have noticed that while in the previous example we could run both `hello` and `hello:goodnight`, running `db` by itself won't work. Indeed if you try it, you'll get an error.
 
 ```
