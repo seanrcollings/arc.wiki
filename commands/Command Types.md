@@ -1,6 +1,6 @@
-# Arc Command Types
 Arc provides several different Command Types that change the way that input is interpreted
-#Keyword Command
+
+# Keyword Command
 Default command type. Assumes that input is in the form `argname=value.` Will throw an error if
 given any orphaned options. Will except flags normally
 ## Examples
