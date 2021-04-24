@@ -50,7 +50,7 @@ cli()
 $ python3 example.py float_type number=5.3
 <class 'float'>
 ```
-Check [examples/converters.py](examples/converters.py) for full examples of builtin types
+Check [examples/converters.py](https://github.com/seanrcollings/arc/blob/master/examples/converters.py) for full examples of builtin types
 
 # Standard Lib Types
 ## Enum Type
