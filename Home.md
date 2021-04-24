@@ -77,8 +77,8 @@ def helper():
 
 
 ## Arc Features
-- [Commands](./Commands.md)
-- [Arguments and Flags](./Arguments%20and%20Flags.md)
-- [Converters](./Converters.md)
-- [Command Types](./Command%20Types.md)
+- [Commands](./Commands)
+- [Arguments and Flags](./Arguments-and-Flags)
+- [Converters](./Converters)
+- [Command Types](./Command-Types)
 
