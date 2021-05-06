@@ -28,6 +28,8 @@ Check out the most recent, and all, versions of Arc.
   - Exposes it's functionality for making tool-related config objects
 - Fixed issue with emojis not being parsed properly (probably happened with other Unicode characters too)
 - `fg.hex` and `bg.hex`
+- Improves error handling for type conversion errors
+- Adds the `presenter` package. Still in dev, so documentation non-existant currently
 
 # v2.1.0
 - Context can now be subclassed for typing and extra functionality
