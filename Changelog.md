@@ -2,6 +2,7 @@
 Check out the most recent, and all, versions of Arc.
 
 - [ARC - A Regular CLI: Change Log](#arc---a-regular-cli-change-log)
+- [v2.3.0](#v230)
 - [v2.2.0](#v220)
 - [v2.1.0](#v210)
 - [v2.0.2](#v202)
@@ -19,6 +20,10 @@ Check out the most recent, and all, versions of Arc.
 - [v0.5 (???)](#v05-)
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
+
+# v2.3.0
+- Can modify the behavior of the tool when no command is provided with `@cli.base`
+- Multiple Commands can be installed for the same function
 
 # v2.2.0
 - Adds autocompletion support for the fish shell
