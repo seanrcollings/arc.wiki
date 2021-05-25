@@ -18,7 +18,7 @@ cli = CLI()
 ```
 
 ## Creating a Command
-Commands are created using Python decorators. A function becomes a command using the `cli.comand()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used This will be the name used to execute the command.
+Commands are created using Python decorators. A function becomes a command using the `cli.comand()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used. This will be the name used to execute the command.
 
 ```py 2
 @cli.command("hello")
@@ -57,7 +57,7 @@ Hello, World!
 All CLI's come bundled with a help command that displays all installed commands. The command uses the function's docstring as it's documentation
 ```
 $ python example.py help
-Usage: python3 FILENAME [COMMAND] [ARGUEMENTS ...]
+Usage: cli FILENAME [COMMAND] [ARGUEMENTS ...]
 
 Possible Options:
 help
@@ -74,6 +74,7 @@ If you want a more specific help command, simpley over ride the builtin one with
 def helper():
     # print out your helper :)
 ```
+Note that the help command can also be executed with `--help` as most Unix command line programs
 
 
 ## Arc Features

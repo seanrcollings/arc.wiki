@@ -1,3 +1,5 @@
+
+# Commands
 In general, everything you interact with in ARC is a Command object instance
 
 ```py
@@ -15,13 +17,12 @@ def cool_subcommand(): # This is a Command
     print('hello again :)')
 ```
 The differences between these types of Command objects are as follows:
-- `CLI` cannot be executed on it's own and just acts as a top level namespace for other commands to be installed into, along with providing some additional functionality (autolading, autocompletions, etc...)
+- `CLI` acts as a top level namespace for other commands to be installed into, along with providing some additional functionality (autolading, autocompletions, etc...)
 - `namespace` commands are not executable by default, but can become executable with the `@ns.base` decorator. They are used to (as their name implies) namespace other commands.
 - `@cli.command` & `@ns.subcommand` Commands are where the meat of your tool's code will reside.
 
 Note that all three command types can hold subcommands. Each of these are gone into more depth below.
-
-# Namespaces
+# `namespace`
 `arc.namespace` is a function used to create a new `Command` namespace.
 ```py x
 from arc import namespace
@@ -94,7 +95,7 @@ Each level of nesting from the namespace that was ran needs to be fully qualifie
 
 That's about all there is to it! You could add another command nested in the `hello` namespace, or another deeply nested command under the `night` namespace. There really is no hard limit to how far commands can be nested, but I would recommend to stick to 3 or fewer. Namespaces should be used to indicate that commands show some relation to each other, but serve a different function. If you need to modify the way a single command behaves, use [Arguments and Flags](Arguments-And-Flags) for that.
 
-# What's the CLI object about then?
+# `CLI`
 If you've read the README or getting started, you would have seen a `CLI` object being used to make commands. The CLI object essentially acts as a "top level namespace" for your tool and a convenience wrapper around calling the `run` function. We could use the CLI to rewrite the previous example as follows:
 
 ```py
@@ -124,7 +125,9 @@ While these two may seem very similar, I would generally recommend to use the CL
 - It makes the top-level or entry point of your CLI tool more clear for other people reading it
 - All namespace are created via the `@foo.subcommand()` decorator - more consistency
 
-# When to use `namespace()`
+
+
+## When to use `namespace()`
 If I recommend to always use the CLI and `cli.subcommand()`, then why is the `namespace` function even part of the API? The primary reason is to allow tools to be more modular. Say you are creating a CLI for interacting with various parts of a website you run. If all the commands were contained in a single file, that could get quite large, and you'd probably want to break it up. The `namespace` function makes it easy for you to do so.
 
 We could create a namespace for interacting with the db for example, and save it in `db.py`
