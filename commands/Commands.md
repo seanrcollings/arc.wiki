@@ -198,3 +198,17 @@ def foo():
 ```
 
 This will make `namespace` non executable, but `namespace:foo` will be valid
+
+
+## Command Aliases
+Commands can be given multiple names by passing a list in as the name
+
+```py
+from arc import CLI
+
+cli = CLI()
+
+@cli.subcommand(["name1", "name2"])
+def foo():
+    ...
+```
