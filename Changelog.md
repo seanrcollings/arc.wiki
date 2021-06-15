@@ -26,6 +26,7 @@ Check out the most recent, and all, versions of Arc.
 - Fixed bug where a the list converter could not accept only a single item
 - Moved the internals for locating the command to excute, and printing out the help information
 - Added Command Aliases
+- Added `arc.prompt`
 
 # v2.3.0
 - Can modify the behavior of the tool when no command is provided with `@cli.base`
