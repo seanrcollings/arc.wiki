@@ -1,16 +1,30 @@
-Arc provides several different Command Types that change the way that input is interpreted
+Arc provides several different Parsing Methods that change the way that input is interpreted.
+## Parsing Method is inherited
+Command types can be specified on the CLI, Utility, or Command level.
+```py x
+from arc import CLI, namespace, ParsingMethod as pm
 
-# Keyword Command
-Default command type. Assumes that input is in the form `argname=value.` Will throw an error if
-given any orphaned options. Will except flags normally
+cli = CLI(parsing_method=pm.KEYWORD) # At CLI level
+
+ns = namespace("namespace", parsing_method=pm.POSITIONAL) # at a namespace level
+
+@ns.subcommand("greeting", pm.RAW)  # At Command level
+def greeting(*args):
+    print(args)
+```
+If the command type is not defined on the command, it inherits the type of it's parent namespace.
+
+# Keyword
+Default parsing method. Assumes that input is in the form `argname=value.` Will throw an error if
+given any positional arguments. Will except flags normally
 ## Examples
 
-```python
+```py
 from arc import CLI
-from arc import CommandType as ct
+from arc import ParsingMethod as pm
 cli = CLI()
 
-@cli.subcommand("greeting", ct.KEYWORD) # Since it is the default, specifying here is optional
+@cli.subcommand("greeting", pm.KEYWORD) # Since it is the default, specifying here is optional
 def test(name="Jotaro Kujo"):
     print(f"Greeting, {name}!")
 
@@ -23,11 +37,11 @@ Greeting, Sean!
 Keyword commands also accept `**kwargs` as the final arguement. If it is any other argument, Arc will throw an error. Does not accept `*args`
 ```python
 from arc import CLI
-from arc import CommandType as ct
+from arc import ParsingMethod as pm
 
 cli = CLI()
 
-@cli.subcommand("greeting", ct.KEYWORD)
+@cli.subcommand("greeting", pm.KEYWORD)
 def test(name="Jotaro Kujo", **kwargs):
     print(f"Greeting, {name}!")
     if len(kwargs) > 0:
@@ -43,17 +57,17 @@ age 19
 occupation Programmer
 ```
 
-# Positional Command
-Assumes input in the form of `value1 value2 value3`. Acts similarly to positional funciton arguments in Python and will be passed in the order recieved. Will throw an error if any keyword options are given.
+# Positional
+Assumes input in the form of `value1 value2 value3`. Acts similarly to positional function arguments in Python and will be passed in the order recieved. Will throw an error if any keyword options are given.
 
 ## Example
 ```python
 from arc import CLI
-from arc import CommandType as ct
+from arc import ParsingMethod as pm
 
 cli = CLI()
 
-@cli.subcommand("greeting", ct.POSITIONAL)
+@cli.subcommand("greeting", pm.POSITIONAL)
 def test(name="Jotaro Kujo"):
     print(f"Greeting, {name}!")
 
@@ -66,11 +80,11 @@ Greeting, Sean!
 Positional Scripts also accept `*args` as the final argument. If it is any other argument, Arc will throw an error. Does not accept `**kwargs`
 ```python
 from arc import CLI
-from arc import CommandType as ct
+from arc import ParsingMethod as pm
 
 cli = CLI()
 
-@cli.subcommand("greeting", ct.POSITIONAL)
+@cli.subcommand("greeting", pm.POSITIONAL)
 def test(name="Jotaro Kujo", *args):
     print(f"Greeting, {name}!")
     if len(args) > 0:
@@ -85,16 +99,16 @@ Greeting, Sean!
 19
 Programmer
 ```
-# Raw Command
+# Raw
 Raw commands won't do anything to the input and pass it to your function exactly as recieved. Essentially, it acts as just a wrapper around `sys.argv`. Primarily useful for when you want to take full control over how the input is interpreted for a specific command or namespace.
 ## Examples
 ```python
 from arc import CLI
-from arc import CommandType as ct
+from arc import ParsingMethod as pm
 
 cli = CLI()
 
-@cli.subcommand("raw", ct.RAW)
+@cli.subcommand("raw", pm.RAW)
 def test(*args):
     print("Here the input!")
     print(*args)
@@ -107,22 +121,4 @@ Here's the input!
 example.py raw option=val orphan --flag option=val with spaces
 ```
 
-
-# Command type is inherited
-Command types can be specified on the CLI, Utility, or Command level.
-```py x
-from arc import CLI, namespace, CommandType as ct
-
-cli = CLI(command_type=ct.KEYWORD) # At CLI level
-
-ns = namespace("namespace", command_type=ct.POSITIONAL) # at a namespace level
-
-@ns.subcommand("greeting", ct.RAW)  # At Command level
-def greeting(*args):
-    print(args)
-```
-If the command type is not defined on the command, it inherits the type of it's parent namespace.
-
-
 ## [Custom Command Types](Custom-Command-Types)
-
