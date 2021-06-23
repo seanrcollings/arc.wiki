@@ -8,7 +8,7 @@ Typically, you don't want numbers, booleans, lists, represented as just strings.
 Arc supports type conversion to these builtin types:
 - `int`
 - `float`
-- `bool` 
+- `bool`
 - `bytes`
 - `list`
     - Also supports generic typing: `list[int]`
@@ -53,6 +53,22 @@ $ python3 example.py float_type number=5.3
 Check [examples/converters.py](https://github.com/seanrcollings/arc/blob/master/examples/converters.py) for full examples of builtin types
 
 # Standard Lib Types
+## Path Type
+The Path conversion doesn't perform any validation, but it just offers the convenience of working with path objects rather than strings.
+```python
+from pathlib import Path
+from arc import CLI
+
+cli = CLI()
+
+@cli.command()
+def paint(path: Path):
+    print(path.as_posix())
+
+cli()
+```
+
+
 ## Enum Type
 You can use the Python standard library Enum to define a specific subset of acceptable values to an argument.
 ```py
@@ -147,7 +163,19 @@ There are a couple of useful methods to note on the Range.
 - `range` - returns a builtin `range()` with the provided minimums and maximums
 - `range_with_picked` - Generator that returns a tuple pair of the value and whether or not that value was the one picked by the user.
 
+## ValidPath Type
+Acts like a `pathlib.Path` object, but validates that the path exists first
+```py
+from arc import CLI
+from arc.types import ValidPath
+cli = CLI()
 
+@cli.command()
+def paint(path: ValidPath):
+    print(path.as_posix())
+
+cli()
+```
 
 ## Input Data Type Converter Functions
 Arc also allows you to use it's converter functionality when gathering user input from within a command
