@@ -3,6 +3,8 @@
 ## Use
 Typically, you don't want numbers, booleans, lists, represented as just strings. Arc provides type conversions that will convert the input to your desired type before passing it on to the command. If you've used Flask before, it's URL converters work in essentially the same way. If no type is specified, the input will be left as a string
 
+Check [examples/converters.py](https://github.com/seanrcollings/arc/blob/master/examples/converters.py) for full examples
+
 
 # Builtins
 Arc supports type conversion to these builtin types:
@@ -11,7 +13,8 @@ Arc supports type conversion to these builtin types:
 - `bool`
 - `bytes`
 - `list`
-    - Also supports generic typing: `list[int]`
+- `set`
+- `tuple`
 
 ## Examples
 ### Int Conversion
@@ -50,9 +53,54 @@ cli()
 $ python3 example.py float_type number=5.3
 <class 'float'>
 ```
-Check [examples/converters.py](https://github.com/seanrcollings/arc/blob/master/examples/converters.py) for full examples of builtin types
+
+### List conversion
+```py
+from arc import CLI
+cli = CLI()
+
+@cli.subcommand()
+def list_type(numbers: list):
+    '''Prints the type of a float'''
+    print(type(number))
+    print(numbers)
+
+cli()
+```
+
+```out
+$ python3 example.py list_type numbers=1,2,3
+<class 'list'>
+["1", "2", "3"]
+```
+Collection Types can also be typed generically, to enable each element to be converted. Replace `list` with `list[int]` in the example above and then each item will be a integer, rather than a string. This works for `set` and `tuple` as well.
+
 
 # Standard Lib Types
+## Union Type
+The union type is used to specify that an argument has two or more possible types.
+```py
+from typing import Union
+from arc import CLI
+cli = CLI()
+
+@cli.subcommand()
+def union_type(number: Union[int, str]):
+    '''Prints the type of a float'''
+    print(type(number))
+
+cli()
+```
+
+```out
+$ python3 example.py union_type number=5.3
+<class 'int'>
+
+$ python3 example.py union_type number=somestring
+<class 'str'>
+```
+Arc will attempt to convert to each type within the union, from left to right, and the first one to succeed will be passed to the command. If none succeed, an error will be raised.
+
 ## Path Type
 The Path conversion doesn't perform any validation, but it just offers the convenience of working with path objects rather than strings.
 ```python
@@ -94,7 +142,6 @@ def paint(color: Color):
 cli()
 ```
 
-We can then run:
 ```out
 $ python3 example.py paint color=red
 You painted the walls the bloodiest of reds
@@ -111,7 +158,8 @@ cli = CLI()
 
 @cli.command()
 def file_test(file=File[File.READ]):
-    # file will be of custom type File, but has the same interface as the TextIOWrapper returned by open()
+    # file will be of custom type File, but has the
+    # same interface as the TextIOWrapper returned by open()
     print(file.readlines())
 ```
 The format for a File types is File[<FILE_MODE>] with the available file modes being:
