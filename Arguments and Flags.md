@@ -49,7 +49,7 @@ Hello, Joseph Joestar!
 ```
 
 ## Type Conversion
-Arc supports argument type conversion. Refer to [docs/converters.md](./converters.md) for more information
+Arc supports argument type conversion. Refer about[supported data types](./Data-Types.md.md) for more information
 
 ## Flags
 Flags are specified by giving a function argument a `bool` type hint. Flags look like your typical unix command line switch `--flag_name`.
@@ -98,9 +98,9 @@ cli = CLI()
 @cli.subcommand()
 def hello_kebab(fist_name, reverse_name: bool):
     '''Command that prints greets someone'''
-    if reverse:
-        name = name[::-1]
-    print(f"Hello, {name}!")
+    if reverse_name:
+        first_name = first_name[::-1]
+    print(f"Hello, {first_name}!")
 
 cli()
 ```
@@ -113,3 +113,34 @@ Or we could replace it with `kebab-case`
 $ python3 example.py hello-kebab first-name=Sean --reverse-name
 ```
 Both are equally valid and have the same result
+
+## Argument Aliases
+Arguments can be referenced on the command line by multiple names by providing a `arg_aliases` dictionary to the subcommand decorator. The `arg_aliases` dictionary should map the argument's "cannonical" name (the actual name in the function definition) to one or more valid names.
+```py
+from arc import CLI
+cli = CLI()
+
+@cli.subcommand(
+    arg_aliases = {"name": "n", "reverse": ("r", "re")}
+)
+def hello(name, reverse: bool):
+    '''Command that prints greets someone'''
+    if reverse:
+        name = name[::-1]
+    print(f"Hello, {name}!")
+
+cli()
+```
+Using their cannonical names:
+```out
+$ python3 example.py hello name=sean --reverse
+Hello, naes!
+```
+Using their aliases
+```
+$ python3 example.py hello na=sean -r
+```
+**Note**: Aliases need to be unique within the context of their command. Given two arguments with alias `-f`, arc isn't going to be able to distinguish between them.
+
+
+
