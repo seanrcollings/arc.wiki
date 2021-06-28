@@ -22,6 +22,13 @@ Check out the most recent, and all, versions of Arc.
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
 
+# v3.0.0 (In progress)
+- Major improvements / house-cleaning of most of the infrastructure
+- CommandType has been renamted to ParsingMethod
+- Implemented callback system
+- Simplified the Configuration object
+- Implemented command aliases and argument aliases
+
 # v2.4.0
 - Fixed bug where a the list converter could not accept only a single item
 - Moved the internals for locating the command to excute, and printing out the help information
