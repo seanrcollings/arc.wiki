@@ -24,7 +24,7 @@ The differences between these types of Command objects are as follows:
 Note that all three command types can hold subcommands. Each of these are gone into more depth below.
 # `namespace`
 `arc.namespace` is a function used to create a new `Command` namespace.
-```py x
+```py
 from arc import namespace
 
 foo = namespace("foo")
@@ -33,7 +33,7 @@ foo = namespace("foo")
 ## Adding commands
 Commands can then be installed onto that namespace. Commands are created using Python decorators. A function becomes a command using the `foo.command()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used. This will be the name used to execute the command.
 
-```py x
+```py
 @foo.subcommand()
 def hello():
     print("Hello, World!")
@@ -41,7 +41,7 @@ def hello():
 
 ## Running the Command
 To run the command, you can pass it into the `run` function exported by ARC
-```py x
+```py
 run(foo)
 ```
 
@@ -59,7 +59,7 @@ def hello():
 run(foo)
 ```
 
-```out
+```
 $ python example.py hello
 Hello, World!
 ```
@@ -146,7 +146,7 @@ def update():
 ```
 
 Then in our main `cli.py`
-```py x
+```py
 from arc import CLI
 from .db import db
 
@@ -170,7 +170,7 @@ $ python3 cli.py db
 The 'db' namespace cannot be executed on it's own. Check 'db:help' to get a list of available subcommands
 ```
 That's no good! Thankfully ARC has a solution for this. By adding the following to the `db.py` module
-```py x
+```py
 @db.base()
 def base_db():
     print("you can run the db command by itself!")
@@ -183,7 +183,7 @@ you can run the db command by itself!
 ```
 
 If you've created a namespace with the decorator pattern, but only want it's subcommands to be executable you can write it like this:
-```py x
+```py
 from arc import CLI, NO_OP
 
 cli = CLI()

@@ -49,7 +49,7 @@ def float_type(number: float):
 cli()
 ```
 
-```out
+```
 $ python3 example.py float_type number=5.3
 <class 'float'>
 ```
@@ -68,7 +68,7 @@ def list_type(numbers: list):
 cli()
 ```
 
-```out
+```
 $ python3 example.py list_type numbers=1,2,3
 <class 'list'>
 ["1", "2", "3"]
@@ -92,7 +92,7 @@ def union_type(number: Union[int, str]):
 cli()
 ```
 
-```out
+```
 $ python3 example.py union_type number=5.3
 <class 'int'>
 
@@ -103,7 +103,7 @@ Arc will attempt to convert to each type within the union, from left to right, a
 
 ## Path Type
 The Path conversion doesn't perform any validation, but it just offers the convenience of working with path objects rather than strings.
-```python
+```py
 from pathlib import Path
 from arc import CLI
 
@@ -151,7 +151,7 @@ Since red is a defined value on the `Color` enumeration.
 # Custom Types
 ## File Type
 A file type will take in a file path and return a file handler object
-```py x
+```py
 from arc import CLI
 from arc.types import File
 cli = CLI()
