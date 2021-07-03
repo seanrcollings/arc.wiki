@@ -2,6 +2,7 @@
 Check out the most recent, and all, versions of Arc.
 
 - [ARC - A Regular CLI: Change Log](#arc---a-regular-cli-change-log)
+- [v3.0.0 (In progress)](#v300-in-progress)
 - [v2.4.0](#v240)
 - [v2.3.0](#v230)
 - [v2.2.0](#v220)
@@ -28,6 +29,10 @@ Check out the most recent, and all, versions of Arc.
 - Implemented callback system
 - Simplified the Configuration object
 - Implemented command aliases and argument aliases
+- added `arc` executable
+- Tests written using `pytest`
+- API Docs!
+- More data types are available
 
 # v2.4.0
 - Fixed bug where a the list converter could not accept only a single item
