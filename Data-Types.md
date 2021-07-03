@@ -148,6 +148,23 @@ You painted the walls the bloodiest of reds
 ```
 Since red is a defined value on the `Color` enumeration.
 
+## Literal Type
+The literal type can also be used to define a limited subset of values that are acceptable.
+
+```py
+from typing import Literal
+from arc import CLI
+
+cli = CLI()
+
+@cli.command()
+def pick_pain(color: Literal["red", "green", "blue", "yellow"]):
+    print(f"You picked {color}")
+
+cli()
+```
+
+
 # Custom Types
 ## File Type
 A file type will take in a file path and return a file handler object
