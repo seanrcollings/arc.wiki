@@ -23,7 +23,10 @@ Check out the most recent, and all, versions of Arc.
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
 
-# v3.0.0 (In progress)
+# v3.0.1
+- Changes the way that arc handles logging
+
+# v3.0.0 
 - Major improvements / house-cleaning of most of the infrastructure
 - CommandType has been renamted to ParsingMethod
 - Implemented callback system
