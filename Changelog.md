@@ -23,6 +23,9 @@ Check out the most recent, and all, versions of Arc.
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
 
+# v3.1.0
+- Improved Formatting for `help` command
+
 # v3.0.1
 - Changes the way that arc handles logging
 
