@@ -5,8 +5,7 @@
   - [Creating a Command](#creating-a-command)
   - [Running the CLI](#running-the-cli)
   - [Putting it together](#putting-it-together)
-  - [Help Command](#help-command)
-  - [Arc Features](#arc-features)
+  - [Help](#help)
 
 
 # Creating a CLI
@@ -53,33 +52,30 @@ Hello, World!
 ```
 
 
-## Help Command
+## Help
 All CLI's come bundled with a help command that displays all installed commands. The command uses the function's docstring as it's documentation
 ```
-$ python example.py help
-Usage: cli FILENAME [COMMAND] [ARGUEMENTS ...]
+$ python example.py --help
+USAGE
+  cli <command> [arguments ...]
 
-Possible Options:
-help
-    Helper List function
-        Prints out the docstrings for the clis's scripts
+DESCRIPTION
+  Handles default arguments
 
-hello
-    Command that prints Hello World
+ARGUMENTS
+  --help     shows this help
+  --version  displays the version
+
+SUBCOMMANDS
+  help    Displays information for a given command
+  hello   Command that prints Hello World
 ```
 
-If you want a more specific help command, simpley over ride the builtin one with a command of your own
+You can take control of what the help command outputs, by creating your own command with the name `help`
 ```py
-@cli.comand("help")
+@cli.command("help")
 def helper():
     # print out your helper :)
 ```
-Note that the help command can also be executed with `--help` as most Unix command line programs
 
-
-## Arc Features
-- [Commands](./Commands)
-- [Arguments and Flags](./Arguments-and-Flags)
-- [Converters](./Converters)
-- [Command Types](./Command-Types)
 
