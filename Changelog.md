@@ -23,6 +23,11 @@ Check out the most recent, and all, versions of Arc.
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
 
+# v3.2.0
+- Added Standard Parsing Method (`--name value --other-name value2`)
+- Added back Raw parser
+- Improved generation of usage docs
+
 # v3.1.0
 - Improved Formatting for `help` command
 
