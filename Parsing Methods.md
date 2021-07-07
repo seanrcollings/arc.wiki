@@ -1,18 +1,4 @@
 Arc provides several different Parsing Methods that change the way that input is interpreted.
-## Parsing Method is inherited
-Command types can be specified on the CLI, Utility, or Command level.
-```py x
-from arc import CLI, namespace, ParsingMethod as pm
-
-cli = CLI(parsing_method=pm.KEYWORD) # At CLI level
-
-ns = namespace("namespace", parsing_method=pm.POSITIONAL) # at a namespace level
-
-@ns.subcommand("greeting", pm.RAW)  # At Command level
-def greeting(*args):
-    print(args)
-```
-If the command type is not defined on the command, it inherits the type of it's parent namespace.
 
 # Keyword
 Default parsing method. Assumes that input is in the form `argname=value.` Will throw an error if
@@ -55,6 +41,26 @@ $ python3 example.py greeting name="Sean" age=19 occupation="Programmer"
 Greeting, Sean!
 age 19
 occupation Programmer
+```
+
+# Standard
+Assumes input in the form of `--name value --name2 value2` like a standard command line tool.
+## Example
+```python
+from arc import CLI
+from arc import ParsingMethod as pm
+
+cli = CLI()
+
+@cli.subcommand("greeting", pm.STANDARD)
+def test(name="Jotaro Kujo"):
+    print(f"Greeting, {name}!")
+
+cli()
+```
+```out
+$ python3 example.py greeting --name Sean Collings
+Greeting, Sean Collings!
 ```
 
 # Positional
@@ -118,7 +124,20 @@ cli()
 ```
 $ python3 example.py raw option=val orphan --flag option="val with spaces"
 Here's the input!
-example.py raw option=val orphan --flag option=val with spaces
+option=val orphan --flag option=val with spaces
 ```
 
-## [Custom Command Types](Custom-Command-Types)
+# Parsing Method is inherited
+Parsing Method can be specified on the CLI, namespace, or Command level.
+```py x
+from arc import CLI, namespace, ParsingMethod as pm
+
+cli = CLI(parsing_method=pm.KEYWORD) # At CLI level
+
+ns = namespace("namespace", parsing_method=pm.POSITIONAL) # at a namespace level
+
+@ns.subcommand("greeting", pm.RAW)  # At Command level
+def greeting(*args):
+    print(args)
+```
+If the command type is not defined on the command, it inherits the type of it's parent.
