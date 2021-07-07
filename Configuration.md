@@ -1,14 +1,6 @@
 # Configuring an Arc app
 
-## Contents
-| Config         | Purpose                                                                                          |   Default    |
-| -------------- | ------------------------------------------------------------------------------------------------ | :----------: |
-| namespace_sep  | Determines what character (or series of characters) seperates a utility name from a command name |     ":"      |
-| arg_assignment | Determines what character (or series of characters) seperates an argument name from it's value   |     "="      |
-| flag_denoter   | Determines what character (or series of characters) flags begin with                             |     "--"     |
-| mode           | Determines what logged information will be seen                                                  | "production" |
-
-
+## [View the contents in the API docs](http://arc.seanrcollings.com/arc/config.html#Config)
 
 ## File Configuration
 To configure arc, create a `.arc` file with the following content
