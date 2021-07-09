@@ -35,13 +35,13 @@ Hello, World!
 ```
 
 ## Default Behavior
-By default, if you execute a ARC tool without any arguments, it will display the `--help` info. This can be modulated with the `@cli.base` decorator.
+By default, if you execute a ARC tool without any arguments, it will display the `--help` info. This can be modulated with the `@cli.default` decorator.
 ```py
 from arc import CLI
 
 cli = CLI()
 
-@cli.base()
+@cli.default()
 def base():
     print("I'm the default behavior!")
 
@@ -51,4 +51,4 @@ cli()
 $ python example.py
 I'm the default behavior!
 ```
-`@cli.base`'s interface is the exact same as `@cli.subcommand` and as such can have a Command Type, context, and whatever arguments you want.
+`@cli.default`'s interface is the exact same as `@cli.subcommand` and as such can have a Command Type, context, and whatever arguments you want.
