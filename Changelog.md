@@ -23,6 +23,14 @@ Check out the most recent, and all, versions of Arc.
 - [v0.4 (Converters)](#v04-converters)
 - [v0.1 - 0.3](#v01---03)
 
+# v3.3.0
+- StandardParser now accepts **kwargs
+- When a command or argument is not valid, arc can now perform a quick check to see if it's likely a misspelling, then suggest the alternative. This can be toggled on and off in the configuration.
+- Renamed `@cli.base` to `@cli.default`, removed `Command.base`
+- Added `@command` decorator
+- Fixed bug that caused `@cli.default` to not check args properly
+- added `color.colorize()`
+
 # v3.2.0
 - Added Standard Parsing Method (`--name value --other-name value2`)
 - Added back Raw parser
