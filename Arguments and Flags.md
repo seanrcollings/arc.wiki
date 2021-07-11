@@ -114,33 +114,34 @@ $ python3 example.py hello-kebab first-name=Sean --reverse-name
 ```
 Both are equally valid and have the same result
 
-## Argument Aliases
-Arguments can be referenced on the command line by multiple names by providing a `arg_aliases` dictionary to the subcommand decorator. The `arg_aliases` dictionary should map the argument's "cannonical" name (the actual name in the function definition) to one or more valid names.
+## Short Args
+Arguments can be given short, one character names via the `short_args` argument in the subcommand decorator
+The `short_args` dictionary should map the argument's long name (the actual name in the function definition) to a unique, single character name
 ```py
 from arc import CLI
 cli = CLI()
 
 @cli.subcommand(
-    arg_aliases = {"name": "n", "reverse": ("r", "re")}
+    short_args = {"name": "n", "reverse": "r"}
 )
 def hello(name, reverse: bool):
-    '''Command that prints greets someone'''
+    """Command that greets someone"""
     if reverse:
         name = name[::-1]
     print(f"Hello, {name}!")
 
 cli()
 ```
-Using their cannonical names:
+Using their long names:
 ```out
 $ python3 example.py hello name=sean --reverse
 Hello, naes!
 ```
-Using their aliases
+Using their short variants
 ```
-$ python3 example.py hello na=sean -r
+$ python3 example.py hello n=sean -r
 ```
-**Note**: Aliases need to be unique within the context of their command. Given two arguments with alias `-f`, arc isn't going to be able to distinguish between them.
+
 
 
 
