@@ -1,27 +1,13 @@
 # ARC - A Regular CLI: Change Log
 Check out the most recent, and all, versions of Arc.
 
-- [ARC - A Regular CLI: Change Log](#arc---a-regular-cli-change-log)
-- [v3.0.0 (In progress)](#v300-in-progress)
-- [v2.4.0](#v240)
-- [v2.3.0](#v230)
-- [v2.2.0](#v220)
-- [v2.1.0](#v210)
-- [v2.0.2](#v202)
-- [v2.0.1](#v201)
-- [v2.0 (Big Changes)](#v20-big-changes)
-- [v1.2.1](#v121)
-- [v1.2](#v12)
-- [v1.1](#v11)
-- [v1.0 (First Major Version!)](#v10-first-major-version)
-- [v0.9 (Improved Parsing)](#v09-improved-parsing)
-- [v0.8.3 (No args and anonymous scrips)](#v083-no-args-and-anonymous-scrips)
-- [v0.8 (Holy features Batman!)](#v08-holy-features-batman)
-- [v0.7 (Configuration)](#v07-configuration)
-- [v0.6 (Script Class)](#v06-script-class)
-- [v0.5 (???)](#v05-)
-- [v0.4 (Converters)](#v04-converters)
-- [v0.1 - 0.3](#v01---03)
+
+# v4.0.0 (In progress)
+- Removed `arc.convert`
+- Moved conversion functionality into the `arc.types` package
+- Removed `File`, `Range`, `ValidPath`, use their callback counterparts instead
+- Changed `arg_aliases` to `short_args` and only allow single-character entries
+- Fish autcompletions reimplemented
 
 # v3.3.0
 - StandardParser now accepts **kwargs
@@ -42,7 +28,7 @@ Check out the most recent, and all, versions of Arc.
 # v3.0.1
 - Changes the way that arc handles logging
 
-# v3.0.0 
+# v3.0.0
 - Major improvements / house-cleaning of most of the infrastructure
 - CommandType has been renamted to ParsingMethod
 - Implemented callback system
