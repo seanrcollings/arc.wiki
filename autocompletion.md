@@ -11,9 +11,9 @@ cli = CLI("toolname")
 cli.autocomplete()
 ```
 
-Now with autcompletion enabled for your tool, a user needs only to add this line to their shell config
+The completions can then be generated with the following command
 ```
-toolname _autocomplete:init <SHELL NAME> | source
+toolname autocomplete <SHELL NAME>
 ```
 
 Voila! Just like that and you tool is providing autocompletions!
