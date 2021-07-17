@@ -1,50 +1,7 @@
 Arc provides several different Parsing Methods that change the way that input is interpreted.
 
-# Keyword
-Default parsing method. Assumes that input is in the form `argname=value.` Will throw an error if
-given any positional arguments. Will except flags normally
-## Examples
-
-```py
-from arc import CLI
-from arc import ParsingMethod as pm
-cli = CLI()
-
-@cli.subcommand("greeting", pm.KEYWORD) # Since it is the default, specifying here is optional
-def test(name="Jotaro Kujo"):
-    print(f"Greeting, {name}!")
-
-cli()
-```
-```out
-$ python3 example.py greeting name="Sean"
-Greeting, Sean!
-```
-Keyword commands also accept `**kwargs` as the final arguement. If it is any other argument, Arc will throw an error. Does not accept `*args`
-```python
-from arc import CLI
-from arc import ParsingMethod as pm
-
-cli = CLI()
-
-@cli.subcommand("greeting", pm.KEYWORD)
-def test(name="Jotaro Kujo", **kwargs):
-    print(f"Greeting, {name}!")
-    if len(kwargs) > 0:
-        for key, val in kwargs.items():
-            print(key, val)
-
-cli()
-```
-```out
-$ python3 example.py greeting name="Sean" age=19 occupation="Programmer"
-Greeting, Sean!
-age 19
-occupation Programmer
-```
-
 # Standard
-Assumes input in the form of `--name value --name2 value2` like a standard command line tool.
+Default parsing method. Assumes input in the form of `--name value --name2 value2` like a standard command line tool.
 ## Example
 ```python
 from arc import CLI
@@ -52,7 +9,7 @@ from arc import ParsingMethod as pm
 
 cli = CLI()
 
-@cli.subcommand("greeting", pm.STANDARD)
+@cli.subcommand("greeting", pm.STANDARD) # Since it is the default, specifying here is optional
 def test(name="Jotaro Kujo"):
     print(f"Greeting, {name}!")
 
@@ -62,6 +19,28 @@ cli()
 $ python3 example.py greeting --name Sean Collings
 Greeting, Sean Collings!
 ```
+Can also accept `**kwargs`
+
+# Keyword
+ Assumes that input is in the form `argname=value.` Will throw an error if
+given any positional arguments. Will except flags normally
+## Examples
+```py
+from arc import CLI
+from arc import ParsingMethod as pm
+cli = CLI()
+
+@cli.subcommand("greeting", pm.KEYWORD)
+def test(name="Jotaro Kujo"):
+    print(f"Greeting, {name}!")
+
+cli()
+```
+```out
+$ python3 example.py greeting name="Sean"
+Greeting, Sean!
+```
+Can also accept `**kwargs`
 
 # Positional
 Assumes input in the form of `value1 value2 value3`. Acts similarly to positional function arguments in Python and will be passed in the order recieved. Will throw an error if any keyword options are given.

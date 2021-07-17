@@ -15,7 +15,7 @@ cli()
 ```
 Providing a value normally
 ```
-$ python3 example.py command contents=test
+$ python3 example.py command --contents test
 test
 ```
 Providing content via stdin

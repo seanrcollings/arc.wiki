@@ -8,6 +8,9 @@ Check out the most recent, and all, versions of Arc.
 - Removed `File`, `Range`, `ValidPath`, use their callback counterparts instead
 - Changed `arg_aliases` to `short_args` and only allow single-character entries
 - Fish autcompletions reimplemented
+- Help documentation Arguments section parsing
+- Added `stdin` and `stderr` callbacks
+- Made the `StandardParser` the default parser
 
 # v3.3.0
 - StandardParser now accepts **kwargs

@@ -8,7 +8,7 @@ from arc import CLI, namespace, command
 cli = CLI() # this is a Command
 ns = namespace("namespace") # this is a Command
 
-@command()
+@command() # this is a command
 def some_command():
     ...
 
@@ -132,45 +132,7 @@ While these two may seem very similar, I would generally recommend to use the CL
 - It makes the top-level or entry point of your CLI tool more clear for other people reading it
 - All namespace are created via the `@foo.subcommand()` decorator - more consistency
 
-
-
-## When to use `namespace()`
-If I recommend to always use the CLI and `cli.subcommand()`, then why is the `namespace` function even part of the API? The primary reason is to allow tools to be more modular. Say you are creating a CLI for interacting with various parts of a website you run. If all the commands were contained in a single file, that could get quite large, and you'd probably want to break it up. The `namespace` function makes it easy for you to do so.
-
-We could create a namespace for interacting with the db for example, and save it in `db.py`
-```py
-from arc import namespace
-
-db = namespace("db") # the name we provide here is what will be used to navigate into this namespace
-
-@db.subcommand()
-def create():
-   ...
-
-@db.subcommand()
-def update():
-   ...
-```
-
-Then in our main `cli.py`
-```py
-from arc import CLI
-from .db import db
-
-cli = CLI()
-cli.install_command(db)
-
-#...
-
-cli()
-```
-
-We could then run the create function like so:
-```
-$ python3 cli.py db:create
-```
-
-## Command Aliases
+# Command Aliases
 Commands can be given multiple names by passing a list in as the name
 
 ```py

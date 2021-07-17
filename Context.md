@@ -23,7 +23,7 @@ $ python3 example.py context_example
 ```
 Note that you cannot overwite the value of `ctx` from the command line
 ```out
-$ python3 example.py context_example ctx=2
+$ python3 example.py context_example --ctx 2
 Option 'ctx' not recognized
 ```
 

@@ -37,20 +37,6 @@ class Config(ConfigBase):
     flag_denoter: str = "--"
     mode: str = "production"
     loglevel: int = 30
-
-    def __post_init__(self):
-        self.post_load()
-
-    def post_load(self): # Gets called after from_file completes
-        mode_map = {
-            "development": logging.DEBUG,
-            "production": logging.INFO,
-            "test": logging.ERROR,
-        }
-        level = mode_map.get(self.mode, self.loglevel)
-        self.loglevel = level
-        logger.setLevel(level)
-
 ```
 
 
