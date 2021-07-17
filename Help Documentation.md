@@ -45,3 +45,41 @@ def hello(name: str):
         name=<str>  The person to greet
     """
 ```
+
+# Arguments Section Parsing
+arc can also parse a simple `Arguments` section of the docstring to provide better and more flexible documentation. This is disabled by default, can can be enabled with `config.parse_argument_help=True`. Keep in mind that once enabled, all commands with a `Arguments` section *must* conform to it's syntax, or an exception will be raised.
+
+## Argument Syntax
+```py
+'''
+# Arguments
+<argument-name>: <argument-description>
+'''
+```
+## Example
+```py
+@cli.command(short_args={"first": "f", "last": "f", "reverse": "r"})
+def hello(first: str, last: str, reverse: bool):
+    """Command that greets someone
+
+    # Arguments
+      first: person's first name
+      last: person's last name
+      reverse: reverse the person's name
+      before printing it
+    """
+```
+```
+$ python example.py help hello
+USAGE
+  cli hello --first <...> --last <...> [--reverse]
+
+DESCRIPTION
+  Command that greets someone
+
+ARGUMENTS
+  --first (-f)       person's first name
+  --last (-l)        person's last name
+  --reverse (-r)     reverse the person's name
+                     before printing it
+```
