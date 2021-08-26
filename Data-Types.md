@@ -75,37 +75,6 @@ $ python3 example.py list_type numbers=1,2,3
 ```
 Collection Types can also be typed generically, to enable each element to be converted. Replace `list` with `list[int]` in the example above and then each item will be a integer, rather than a string. This works for `set` and `tuple` as well.
 
-### Bool conversion
-Bool types doen't require a value and simple test for presence. By default, flags are considered `False` when not passed, and `True` when passed. This can be swapped by providing the arguments with the default value of `True`
-```py
-from arc import CLI
-cli = CLI()
-
-@cli.subcommand()
-def hello(name, reverse: bool):
-    '''Command that prints greets someone'''
-    if reverse:
-        name = name[::-1]
-    print(f"Hello, {name}!")
-
-cli()
-```
-
-```out
-$ python3 example.py hello --name Sean
-Hello, Sean!
-```
-```out
-$ python3 example.py hello --name Sean --reverse
-Hello, naeS!
-```
-
-Note that flags are actually just syntatic suguar for arguments, so writing:
-```
-$ python3 example.py hello --name Sean --reverse true
-```
-Would have the same result
-
 
 # Standard Lib Types
 ## Union Type
