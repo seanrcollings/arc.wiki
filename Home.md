@@ -46,7 +46,7 @@ def hello():
 cli()
 ```
 
-```out
+```
 $ python example.py hello
 Hello, World!
 ```

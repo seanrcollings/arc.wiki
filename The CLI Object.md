@@ -29,7 +29,7 @@ def night():
 
 cli()
 ```
-```out
+```
 $ python example.py hello
 Hello, World!
 ```
@@ -47,7 +47,7 @@ def base():
 
 cli()
 ```
-```out
+```
 $ python example.py
 I'm the default behavior!
 ```

@@ -16,13 +16,13 @@ def context_example(ctx: Context): # ctx could be replaced with anything
 cli()
 ```
 
-```out
+```
 $ python3 example.py context_example
 1
 1
 ```
 Note that you cannot overwite the value of `ctx` from the command line
-```out
+```
 $ python3 example.py context_example --ctx 2
 Option 'ctx' not recognized
 ```
@@ -51,7 +51,7 @@ def context_example(ctx: Context):
 cli()
 ```
 
-```out
+```
 $ python3 example.py foo:context_example
 5
 2
@@ -81,7 +81,7 @@ cli()
 ```
 
 
-```out
+```
 $ python3 example.py punch
 ORA ORA, DIO
 ```

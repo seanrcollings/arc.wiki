@@ -1,6 +1,4 @@
 Here are are all the types that arc supports by default
-# TODO:
-Add all types in here
 
 # Builtins
 Arc supports type conversion to these builtin types:

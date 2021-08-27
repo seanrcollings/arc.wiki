@@ -91,7 +91,7 @@ def night():
 run(foo)
 ```
 
-```out
+```
 $ python example.py hello:night
 Good evening good sir!
 ```
@@ -123,7 +123,7 @@ def night():
 
 cli() # Equivelant to the 'run' function from before
 ```
-```out
+```
 $ python example.py hello
 Hello, World!
 ```

@@ -27,7 +27,7 @@ def greet(name):
 
 cli()
 ```
-```out
+```
 $ python3 example.py greet Sean
 Hello, Sean!
 ```
