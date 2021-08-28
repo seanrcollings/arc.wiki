@@ -14,7 +14,7 @@ serve --port 8080 --validate -- file.html
 In the following examples, we will define an argument of each of the above types. Let's build on our Hello world example from before, but allow it to greet the user, rather than the whole world, through arguments!
 
 # Positional Arguments
-Positional arguments are defined by declaring a function argument with no default value. Thus, positional arguments are required by default. They are given values in the order declared, much like in python
+Positional arguments are declared by declaring a regular argument in Python. They are given values in the order declared, much like in python.
 Add an argument named `name` to the greet function.
 ```py
 from arc import CLI
@@ -37,30 +37,72 @@ This just created a positional argument! By default, positional arguments are al
 $ python3 example.py greet
 ERROR: No value provided for required positional argument: name
 ```
-
-# Keyword Arguments
-By giving the `name` argument a default value, it becomes a keyword argument.
+But it can be given a default value. For example:
 ```py
-from arc import CLI
+def greet(name="Joseph Joestar"):
+```
+Would allow it to ommited on the command line
+```
+$ python3 example.py greet
+Hello, Joseph Joestar!
+```
+
+## Variable Positional Arguments
+There are some cases where you may want to pass in an arbitrary number of positional arguments to a function. In Python this is achieved through the `*args` construct. However, due to some implmentation details of arc, `*args` is not allowed. Instead, arc exports a `VarPositional` type that can be used to annotate an argument that those arguments need to go into.
+
+We can use this type to allow for the `greet` command to greet an arbitrary number of people
+```py
+from arc import CLI, VarPositional
 cli = CLI()
 
 @cli.command()
-def greet(name="Joseph Joestar"):
-    '''Command that greets someone'''
-    print(f"Hello, {name}!")
+def greet(names: VarPositional):
+    '''Command that greets several people'''
+    print(f"Hello, {', '.join(names)}!")
 
 cli()
+```
+```
+$ python3 example.py greet Sean Jaren Brooke
+Hello, Sean, Jaren, Brooke!
+```
+Like in regular Python code, other positional arguments will be filled in first before the `VarPositional` argument is filled in.
+
+
+# Keyword Arguments
+Keyword arguments are declared by declaring a [keyword-only argument](https://www.python.org/dev/peps/pep-3102/) for the function. This is done by adding a bare `*` argument to the function. For example, we can make the name argument from the previous example keyword.
+
+```py
+def greet(*, name="Joseph Joestar"):
 ```
 It's value is now set via a keyword argument on the command line
 ```
 $ python3 example.py greet --name Sean
 Hello, Sean!
 ```
-Since it has a default value, it is optional
+
+## Variable Keyword Args
+Similar to `*args`, arc does not allow `**kargs` and instead exports a
+`VarKeyword` type to annotate the desired argument with.
+
+```py
+from arc import CLI, VarKeyword
+
+cli = CLI()
+
+@cli.command()
+def greet(kwargs: VarKeyword):
+    """Command that greets someone"""
+    print(kwargs)
+
+
+cli()
 ```
-$ python3 example.py greet
-Hello, Joseph Joestar!
 ```
+$ python example.py greet --first-name Sean --last-name Collings
+{'first-name': 'Sean', 'last-name': 'Collings'}
+```
+**Note** because the type is all that really matters in this case, `VarKeyword` types are not required to come after `*`
 
 # Flags
 Flags are similar to keyword arguments, but they do not accept a value. They represent a boolean value and as such, are declared in arc by annotating an argument with the `bool` type. Let's add the ability to reverse the name of someone we're greeting with a `--reverse` flag.
@@ -69,7 +111,7 @@ from arc import CLI
 cli = CLI()
 
 @cli.command()
-def greet(name="Joseph Joestar", reverse: bool):
+def greet(*, name="Joseph Joestar", reverse: bool):
     '''Command that greets someone'''
     if reverse:
         name = name[::-1]
@@ -99,7 +141,8 @@ For example, let's write a simple command that will take in two numbers, sum the
 from arc import CLI
 cli = CLI()
 
-# We define both arguments as integers, so arc will insure that both of them
+# We define both arguments as integers,
+# so arc will insure that both of them
 # are integers before passing them off to the command
 @cli.command()
 def sum(val1: int, val2: int):
@@ -131,7 +174,7 @@ from arc import CLI
 cli = CLI()
 
 @cli.command()
-def greet(first_name="Joseph"):
+def greet(*, first_name="Joseph"):
     """Command that greets someone"""
     print(f"Hello, {first_name}!")
 
@@ -143,6 +186,4 @@ $ python3 example.py --first-name Sean
 Hello, Sean!
 ```
 This behavior can be disabled by toggling `config.transform_snake_case` to `False`.
-
-
 
