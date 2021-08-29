@@ -68,6 +68,11 @@ Hello, Sean, Jaren, Brooke!
 ```
 Like in regular Python code, other positional arguments will be filled in first before the `VarPositional` argument is filled in.
 
+`VarPositional` can be typed genercially, to give a type to what it will contain. The type will be resolved to:
+```
+VarPositional[T] -> list[T]
+```
+
 
 # Keyword Arguments
 Keyword arguments are declared by declaring a [keyword-only argument](https://www.python.org/dev/peps/pep-3102/) for the function. This is done by adding a bare `*` argument to the function. For example, we can make the name argument from the previous example keyword.
@@ -103,6 +108,11 @@ $ python example.py greet --first-name Sean --last-name Collings
 {'first-name': 'Sean', 'last-name': 'Collings'}
 ```
 **Note** because the type is all that really matters in this case, `VarKeyword` types are not required to come after `*`
+
+`VarKeyword` can also be typed generically, resolving the type to:
+```
+VarKeyword[T] -> dict[str, T]
+```
 
 # Flags
 Flags are similar to keyword arguments, but they do not accept a value. They represent a boolean value and as such, are declared in arc by annotating an argument with the `bool` type. Let's add the ability to reverse the name of someone we're greeting with a `--reverse` flag.
