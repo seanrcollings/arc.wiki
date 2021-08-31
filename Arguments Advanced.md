@@ -1,0 +1,1 @@
+This covers the more advanced syntax for arc arguments. It is reccomended you at least read the [basics](./Arguments%20Basic.md) before jumping into this doc.

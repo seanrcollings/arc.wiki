@@ -71,6 +71,14 @@ Collection Types can also be typed generically, to enable each element to be con
 
 
 # Standard Lib Types
+Arc supports the following standard lib types
+- `typing.Union`
+- `typing.Literal`
+- `typing.Any`
+- `pathlib.Path`
+- `enum.Enum`
+- Possibly more in the future?
+
 ## Union Type
 The union type is used to specify that an argument has two or more possible types.
 ```py
