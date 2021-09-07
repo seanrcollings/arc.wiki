@@ -11,60 +11,103 @@ serve --port 8080 --validate -- file.html
       ^ keyword  |  ^flag    |  ^positional
 ```
 
-In the following examples, we will define an argument of each of the above types. Let's build on our Hello world example from before, but allow it to greet the user, rather than the whole world, through arguments!
-
-# Positional Arguments
-Positional arguments are declared by declaring a regular argument in Python. They are given values in the order declared, much like in python.
-Add an argument named `name` to the greet function.
+In the following examples we will define a command that does the above.
+Here's some boiler plate to get started
 ```py
+import http.server
+import socketserver
 from arc import CLI
+
 cli = CLI()
 
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    path = "index.html"
+
+
 @cli.command()
-def greet(name):
-    '''Command that greets someone'''
-    print(f"Hello, {name}!")
+def serve():
+    """Command that serves basic HTML files"""
+    port = 8080
+    with socketserver.TCPServer(("", port), Handler) as httpd:
+        print("Http Server Serving at port", port)
+        httpd.serve_forever()
+
 
 cli()
 ```
+And save this html as `index.html`
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Serving with Arc</title>
+</head>
+<body>
+  <h2>This file is getting served!</h2>
+</body>
+</html>
 ```
-$ python3 example.py greet Sean
-Hello, Sean!
+Now run the script with
 ```
-This just created a positional argument! By default, positional arguments are always required, so if we try and execute the command without it:
+$ python3 example.py serve
+```
+And go to [localhost:8080](http://localhost:8080) to confirm that the file is getting served. You should see "This file is getting served" in large text in the top left. You can kill the server with `Ctrl-c`. Now this example is perfectly functional, but we can extend it's usefullness by taking advantage of arguments!
+
+# Positional Arguments
+To start with, we'll add the ability to specify a file path to serve with a positional argument.
+Positional arguments are declared by declaring a regular argument in Python. They are given values in the order declared, much like in python.
+Add an argument named `file` to the serve function and set `Handler.path` to it's value
+```py
+@cli.command()
+def serve(file):
+    """Command that serves basic HTML files"""
+    Handler.path = file
+    port = 8080
+    with socketserver.TCPServer(("", port), Handler) as httpd:
+        print("Http Server Serving at port", port)
+        httpd.serve_forever()
 
 ```
-$ python3 example.py greet
-ERROR: No value provided for required positional argument: name
+```
+$ python3 example.py serve index.html
+```
+You should be able to open up [localhost:8080](http://localhost:8080) and again see the file is being served. To confirm that it's working, try renaming `index.html` and passing that new name in.
+
+By default, positional arguments are always required, so if we try and execute the command without it:
+
+```
+$ python3 example.py serve
+ERROR: No value provided for required positional argument: file
 ```
 But it can be given a default value. For example:
 ```py
-def greet(name="Joseph Joestar"):
+def serve(file="index.html"):
 ```
 Would allow it to ommited on the command line
 ```
-$ python3 example.py greet
-Hello, Joseph Joestar!
+$ python3 example.py serve
 ```
 
 ## Variable Positional Arguments
 There are some cases where you may want to pass in an arbitrary number of positional arguments to a function. In Python this is achieved through the `*args` construct. However, due to some implmentation details of arc, `*args` is not allowed. Instead, arc exports a `VarPositional` type that can be used to annotate an argument that those arguments need to go into.
 
-We can use this type to allow for the `greet` command to greet an arbitrary number of people
+We can use this type to allow for the `serve` command to serve an arbitrary number of files
 ```py
 from arc import CLI, VarPositional
 cli = CLI()
 
 @cli.command()
-def greet(names: VarPositional):
-    '''Command that greets several people'''
-    print(f"Hello, {', '.join(names)}!")
+def serve(names: VarPositional):
+    '''Command that serves several files'''
+    print(names)
+    # implementation is left to the reader :)
 
 cli()
 ```
 ```
-$ python3 example.py greet Sean Jaren Brooke
-Hello, Sean, Jaren, Brooke!
+$ python3 example.py serve index.html foo.html bar.html
+['index.html', 'foo.html', 'bar.html']
 ```
 Like in regular Python code, other positional arguments will be filled in first before the `VarPositional` argument is filled in.
 
@@ -75,16 +118,24 @@ VarPositional[T] -> list[T]
 
 
 # Keyword Arguments
-Keyword arguments are declared by declaring a [keyword-only argument](https://www.python.org/dev/peps/pep-3102/) for the function. This is done by adding a bare `*` argument to the function. For example, we can make the name argument from the previous example keyword.
+Keyword arguments are declared by declaring a [keyword-only argument](https://www.python.org/dev/peps/pep-3102/) for the function. This is done by adding a bare `*` argument to the argument list. So, add `port` to the argument list and remove it from inside the function.
 
 ```py
-def greet(*, name="Joseph Joestar"):
+@cli.command()
+def serve(file, *, port=8080):
+    """Command that serves basic HTML files"""
+    Handler.path = file
+    with socketserver.TCPServer(("", port), Handler) as httpd:
+        print("Http Server Serving at port", port)
+        httpd.serve_forever()
 ```
-It's value is now set via a keyword argument on the command line
+It's value can be set via a keyword argument on the command line
 ```
-$ python3 example.py greet --name Sean
-Hello, Sean!
+$ python3 example.py serve --port 2020 index.html
 ```
+Now you'll need to open [localhost:2020](http://localhost:2020) to see the document.
+
+**Note**: While it is generally good practice to give keyword arguments a default value, it is not required. If not default value is provided, the argument will be required on the command line
 
 ## Variable Keyword Args
 Similar to `*args`, arc does not allow `**kargs` and instead exports a
@@ -115,35 +166,40 @@ VarKeyword[T] -> dict[str, T]
 ```
 
 # Flags
-Flags are similar to keyword arguments, but they do not accept a value. They represent a boolean value and as such, are declared in arc by annotating an argument with the `bool` type. Let's add the ability to reverse the name of someone we're greeting with a `--reverse` flag.
+Flags are similar to keyword arguments, but they do not accept a value. They represent a boolean value and as such, are declared in arc by annotating an argument with the `bool` type.
+Let's add a `--validate` flag to validate the html passed to it.
 ```py
-from arc import CLI
-cli = CLI()
-
 @cli.command()
-def greet(*, name="Joseph Joestar", reverse: bool):
-    '''Command that greets someone'''
-    if reverse:
-        name = name[::-1]
+def serve(file, *, port=8080, validate: bool):
+    """Command that serves basic HTML files"""
+    if validate and not file.endswith('.html'):
+        raise ValueError(f"Provided file is not an html file!")
 
-    print(f"Hello, {name}!")
-
-cli()
+    Handler.path = file
+    with socketserver.TCPServer(("", port), Handler) as httpd:
+        print("Http Server Serving at port", port)
+        httpd.serve_forever()
 ```
-We can execute the command the same as we did before and the `reverse` argument will be false
+We can execute the command the same as we did before and the `validate` argument will be false
 ```
-$ python3 example.py greet --name Sean
+$ python3 example.py serve index.html
 Hello, Sean!
 ```
-Or we can execute it with the `--reverse` flag to reverse the name!
+Or we can execute it with the `--validate` flag validate the value!
 ```
-$ python3 example.py greet --name Sean --reverse
-Hello, naeS!
+$ python3 example.py greet --validate index.htm
+ERROR: Provided file is not an html file
 ```
-By default, the absence of a flag will be interpreted as a false value and it's presence as a true value. However, in certain cases, it may make sense to have the reverse behavior. This can be done easily in arc by declaring the argument with a default value of `True`. Then the presence of the flag on the command line with result in a false value being sent to the command
+By default, the absence of a flag will be interpreted as a false value and it's presence as a true value. However, in certain cases, it may make sense to have the reverse behavior. This can be done easily in arc by declaring the argument with a default value of `True`. Then the presence of the flag on the command line with result in a false value being sent to the command.
+
+And with that, we're done! With an function defintion as simple as
+```py
+def serve(file, *, port=8080, validate: bool):
+```
+You were able to represent some more complex ideas!
 
 # Type Annotations
-`bool` isn't the only type annotation that arc can take advantage of. Arc supports all builtin types, some standard lib types, and allows extension by adding your own types.
+`bool` isn't the only type annotation that arc can take advantage of. Like mentioned above, `VarKeyword` and `VarPositional` can accept their contained type. Arc supports all basic builtin types, some standard lib types, and allows extension by adding your own types.
 
 For example, let's write a simple command that will take in two numbers, sum them, then return them.
 
@@ -184,7 +240,7 @@ from arc import CLI
 cli = CLI()
 
 @cli.command()
-def greet(*, first_name="Joseph"):
+def serve(*, first_name="Joseph"):
     """Command that greets someone"""
     print(f"Hello, {first_name}!")
 
