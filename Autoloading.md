@@ -43,7 +43,3 @@ Autoload(command, "/path/to/module").load()
 ```
 Whatever commands are detected in `/path/to/module` will be installed on to the command object
 
-## Motivation
-- Allows for consumers of a tool to extend to tool for their own use, without having to actually dig into the sourcecode
-- It's neat :)
-

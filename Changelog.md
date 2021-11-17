@@ -1,8 +1,17 @@
 # ARC - A Regular CLI: Change Log
 Check out the most recent, and all, versions of Arc.
 
+# v6.0.0
+- Reworked Type system
+- Callbacks like `open_file` and `in_range` are now replaced with type alternatives
+- Context-less parser
+- Class-based syntax!
+- Changed up Customization Interface
 
-# v4.0.0 (In progress)
+# v5.0.0
+- Is CRAP (don't use)
+
+# v4.0.0
 - Removed `arc.convert`
 - Moved conversion functionality into the `arc.types` package
 - Removed `File`, `Range`, `ValidPath`, use their callback counterparts instead

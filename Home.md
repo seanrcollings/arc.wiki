@@ -1,13 +1,3 @@
-# Getting Started
-
-- [Getting Started](#getting-started)
-- [Creating a CLI](#creating-a-cli)
-  - [Creating a Command](#creating-a-command)
-  - [Running the CLI](#running-the-cli)
-  - [Putting it together](#putting-it-together)
-  - [Help](#help)
-
-
 # Creating a CLI
 At it's simplest, Arc centers around a CLI object
 ```py 1
@@ -20,7 +10,7 @@ cli = CLI()
 Commands are created using Python decorators. A function becomes a command using the `cli.comand()` decorator. You can pass a name into the command decorator. If there isn't an explicit name, the function's name will be used. This will be the name used to execute the command.
 
 ```py 2
-@cli.command("hello")
+@cli.command()
 def hello():
     print("Hello, World!")
 ```
@@ -38,7 +28,7 @@ from arc import CLI
 
 cli = CLI()
 
-@cli.command("hello")
+@cli.command()
 def hello():
     '''Command that prints Hello World'''
     print("Hello, World!")
