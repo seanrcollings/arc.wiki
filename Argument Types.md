@@ -85,7 +85,7 @@ foo
 ```
 ```
 $ python example.py literal-type other
-Invalid value for value: ainfeianf must be foo, bar or baz
+Invalid value for word: ainfeianf must be foo, bar or baz
 ```
 
 ### `pathlib.Path`
@@ -126,7 +126,7 @@ ERROR: Argument color must be one of: red, yellow, or green, but was blue.
 ```
 
 # Arc Types
-Arc provides a variety of additional types:
+Arc provides a variety of additional types exported from the `arc.types` module:
 
 ### `VarPositional`
 Because of some implementation details, arc does not support variardic `*args`. `VarPostional` acts as the equivelant type in arc.
@@ -170,8 +170,111 @@ $ python manage.py key --name Sean --age 20 --height 5,11
 Reference [Context](./Context.md) for details
 
 ### `File`
+TODO
 
 ### `Range`
+TODO
+
+### `FilePath`
+TODO
+
+### `DirectoryPath`
+TODO
+
+### `ValidPath`
+TODO
+
+# Custom Param Types
+When implementing your own types, you can make them compatible with arc by implementing the `__convert__()` class method. Arc will call this with the input from the command line, and you are expected to parse the input and return an instance of the type.
+
+```py
+from arc import CLI, errors
+
+cli = CLI()
+
+
+class CustomType:
+    def __init__(self, val: int):
+        self.val = val
+
+    def __str__(self):
+        return f"CustomType(val={self.val})"
+
+    @classmethod
+    def __convert__(cls, value: str):
+        if value.isnumeric():
+            return cls(int(value))
+        else:
+            raise errors.ConversionError(value, "must be an integer")
+
+@cli.command()
+def command(foo: CustomType):
+    print(foo)
+
+cli()
+```
+Some notes about custom types:
+- In additon to `value`, you can also add the following arguments to the signature (in the given order, but the names don't need to match):
+  - `info`: Description of the provided type. Instance of `arc.types.TypeInfo`
+  - `state`: State that describes the current execution. Instance of `arc.execution_state.ExecutionState`.
+
+- Any type that implements the `__exit__()` method will be treates as a context manager resouces and will be closed using that `__exit__()` method after the function completes it's execution.
+
+```
+$ python example.py command 2
+CustomType(val=2)
+$ python example.py command not-a-number
+Invalid value for foo: must be an integer
+```
+
+## Type Aliases
+Type aliases are the way in which arc implements support for builtin and standard lib Python types, but can also be used for any type. You can use type aliases to provide support fo any third party library types. For example, supporting numpy arrays
+```py
+from arc import CLI
+from arc.types import Alias
+# Requires numpy to be installed
+import numpy as np
+
+# Inherits from Alias. The 'of' parameter declares what types(s) this
+# alias handles (can be a single type or tuple of types).
+# Reads like a sentence: "NDArray is the Alias of np.ndarray"
+class NDArray(Alias, of=np.ndarry):
+
+    @classmethod
+    def __convert__(cls, value: str):
+        return np.array(value.split(","))
+
+
+cli = CLI()
+
+
+@cli.command()
+def command(array: np.ndarray):
+    print(repr(array))
+
+
+cli()
+```
+```
+$ python example.py command x,y,z
+array(['x', 'y', 'z'], dtype='<U1')
+```
+All other principles about custom types hold for alias types.
+
+Note that this is a simplified example, a more complete implementation would support the use of generics using `numpy.typing`
+## Generic Types
+TODO
+
+
+
+
+
+
+
+
+
+
+
 
 
 
