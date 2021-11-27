@@ -3,16 +3,16 @@ When Possible, arc uses builtin and standard library data types for arguments. B
 All examples in this document should run as-is
 
 # Standard Libary Types
-### `string`
+### `str`
 This is considered the default type is no type is specified. `str(v)` is used which, in most cases, will be comparable to no change
 ### `int`
 arc uses `int(v)` to convert the value. Note that decimal input (`1.4`) will result in an error, not a narrowing operation.
 ### `float`
 Likewise, arc uses `float(v)`
 ### `bool`
-Since booleans have special meaning in arc (they imply a flag argument), the boolean ParamType will rarely be used. However, it should be noted that it will handle the following input:
+Since booleans have special meaning in arc (they imply a flag argument), the boolean type will rarely be used. However, it should be noted that it will handle the following input:
 - numbers: 0: False | >= 1 : True
-- strings: `'true'`, `'false'`, `'t`',` 'f'`
+- strings: `'true'`, `'false'`, `'t`',` 'f'`, `yes`, `no`
 ### `bytes`
 Converted using `v.encode()`
 ### `list`
@@ -23,7 +23,7 @@ cli = CLI()
 
 @cli.subcommand()
 def list_type(numbers: list):
-    print(type(number))
+    print(type(numbers))
     print(numbers)
 
 cli()
@@ -40,8 +40,26 @@ Similar to `list`, but will filter out any non-unique elements.
 ### `tuple`
 Similar to `list`, but immutable.
 
-In conformance with PEP 484: when generically typed, `tuple[int, int]` enforces a size-2 tuple where both elements are an integer; `tuple[int, ...]` enforces that the element's type is integer, but may be arbitrarily sized.
+> In conformance with PEP 484: when generically typed, `tuple[int, int]` enforces a size-2 tuple where both elements are an integer; `tuple[int, ...]` enforces that the element's type is integer, but may be arbitrarily sized.
 
+### `dict`
+Allows a list of comma-seperated key-value pairs. Can be typed generically on both keys and values.
+```py
+from arc import CLI
+cli = CLI()
+
+@cli.subcommand()
+def dict_type(numbers: dict[str, int]):
+    print(type(numbers))
+    print(numbers)
+
+cli()
+```
+```
+$ python3 example.py dict-type one=1,two=2,three=3
+<class 'dict'>
+{'one': 1, 'two': 2, 'three': 3}
+```
 
 ### `typing.Union`
 Allows the input to be multiple different types.
@@ -74,19 +92,26 @@ from arc import CLI
 cli = CLI()
 
 @cli.subcommand()
-def literal_type(word: Literal['foo', 'bar', 'baz']):
-    print(value)
+def literal_type(word: Literal['foo', 'bar', 1]):
+    print(value, type(value))
 
 cli()
 ```
 ```
 $ python example.py literal-type foo
-foo
-```
-```
+foo <class 'str'>
+
+
+$ python example.py literal-type 1
+1 <class 'int'>
+
 $ python example.py literal-type other
 Invalid value for word: ainfeianf must be foo, bar or baz
 ```
+> **Note**: Arc compares the input to the string-ified version of each value in the Literal. So for the second example above, the comparison that succedded was `"1" == "1"` not `1 == 1`.
+
+### `typing.TypedDict`
+Constrains a dictionary input to a specific subset of keys and specific value types.
 
 ### `pathlib.Path`
 Path won't perform any validation checks to assert that the input is a valid path, but it just offers the convenience of working with path objects rather than strings. Check the `ValidPath` custom type for additional validations
@@ -124,6 +149,10 @@ Any other value will be considered invalid
 $ python3 example.py paint blue
 ERROR: Argument color must be one of: red, yellow, or green, but was blue.
 ```
+### `ipaddres.IPv4Address`
+Uses `ipaddres.IPv4Address(v)` for conversion, so anything valid there is valid here.
+### `ipaddres.IPv6Address`
+Same as above
 
 # Arc Types
 Arc provides a variety of additional types exported from the `arc.types` module:
@@ -169,20 +198,31 @@ $ python manage.py key --name Sean --age 20 --height 5,11
 ### `Context`
 Reference [Context](./Context.md) for details
 
-### `File`
-TODO
-
 ### `Range`
 TODO
 
-### `FilePath`
+## File System Types
+
+### `File`
 TODO
+### `ValidPath`
+Subclass of `pathlib.Path` but asserts that the provided path actually exists
+
+### `FilePath`
+Subclass of `ValidPath` but asserts that the path both exists and is a file
 
 ### `DirectoryPath`
-TODO
+Subclass of `ValidPath` but assets that the path both exists and is a directory
 
-### `ValidPath`
-TODO
+## Networking Types
+### `IpAddress`
+Can be either `IPv4Address` or `IPv6Address`
+### `Url`
+Parses the strings input using `urllib.parse.urlparse`
+### `HttpUrl`
+`Url` that asserts the scheme to be `http` or `https`
+### `PostgresUrl`
+`Url` that asserts the scheme to be `postgresql` or `postgres`
 
 # Custom Param Types
 When implementing your own types, you can make them compatible with arc by implementing the `__convert__()` class method. Arc will call this with the input from the command line, and you are expected to parse the input and return an instance of the type.
@@ -218,7 +258,7 @@ Some notes about custom types:
   - `info`: Description of the provided type. Instance of `arc.types.TypeInfo`
   - `state`: State that describes the current execution. Instance of `arc.execution_state.ExecutionState`.
 
-- Any type that implements the `__exit__()` method will be treates as a context manager resouces and will be closed using that `__exit__()` method after the function completes it's execution.
+- Any type that implements the `__exit__()` method will be treated as a context manager resouces and will be closed using that `__exit__()` method after the command completes it's execution.
 
 ```
 $ python example.py command 2
