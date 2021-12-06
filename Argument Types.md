@@ -149,9 +149,9 @@ Any other value will be considered invalid
 $ python3 example.py paint blue
 ERROR: Argument color must be one of: red, yellow, or green, but was blue.
 ```
-### `ipaddres.IPv4Address`
-Uses `ipaddres.IPv4Address(v)` for conversion, so anything valid there is valid here.
-### `ipaddres.IPv6Address`
+### `ipaddress.IPv4Address`
+Uses `ipaddress.IPv4Address(v)` for conversion, so anything valid there is valid here.
+### `ipaddress.IPv6Address`
 Same as above
 
 # Arc Types

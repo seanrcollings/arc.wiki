@@ -1,6 +1,6 @@
-By default, a CLI will have a `help` command installed. This command, given the name of another command, will display helpful documentation to do with that command.
+Every arc application comes packed with a builin `help` command.
 
-For example, given a basic example:
+## Basic Example
 ```py
 from arc import CLI
 
@@ -9,77 +9,143 @@ cli = CLI()
 
 @cli.command("hello")
 def hello(name: str):
-    """
-    # Description
-        Command that greets someone
+    """Friendly greet someone"""
+    print(f"Hello, {name}!")
 
-    # Arguments
-        --name <str>  The person to greet
+
+cli()
+```
+### General Help information
+```
+$ python example.py --help
+USAGE
+    cli <command> [arguments ...]
+
+DESCRIPTION
+    View specific help with "help <command-name>"
+
+ARGUMENTS
+    --help (-h)     display this help
+    --version (-v)  display application version
+
+SUBCOMMANDS
+    help            Displays information for a given command
+    hello           Friendly greet someone
+```
+### Specific command information
+```
+$ python example.py  help hello
+USAGE
+    cli hello <name>
+
+DESCRIPTION
+    Friendly greet someone
+
+ARGUMENTS
+    <name>
+```
+
+## Docstring Parsing
+As you saw above, arc parses the function's docstring and uses it as part of the documentation it generates. The start of the docstring will be used as the description for the command, and you can define additional sections by defining a section heading (`# <Section Name>`). For instance:
+```py
+from arc import CLI
+
+cli = CLI()
+
+
+@cli.command("hello")
+def hello(name: str):
+    """Friendly greet someone
+
+    # Examples
+    \b
+    > hello Sean
+    Hello, Sean!
+    > hello 'Joeseph Joestar'
+    Hello, Joseph Joestar!
     """
     print(f"Hello, {name}!")
 
 
 cli()
 ```
-We'll get some basic output
+Will prodce this output:
 ```
-$ python3 example.py help hello
+$ python example.py help hello
 USAGE
-  cli hello --name <...>
+    cli hello <name>
 
 DESCRIPTION
-  Command that greets someone
+    Friendly greet someone
 
 ARGUMENTS
-  --name <str>  The person to greet
+    <name>
+
+EXAMPLES
+    > hello Sean
+    Hello, Sean!
+    > hello 'Joeseph Joestar'
+    Hello, Joseph Joestar!
 ```
 
-`help` analyzes the call signature of the function to produce a basic usage string. It then parses the docstring of the function to provide specific information about the command. The doc string of a function can contain different sections of content. These are denoted with a newline and then `# <TITLE>` (as seen above with Description and Arguments). The help command will also display additional information, such as possible aliases to the command, or subcommands.
+### Some Notes:
+- arc will preseve paragraphs (i.e two subsequent newlines), but does not gurantee that a single line-break will be preseved. To ensure that the newlines are correct, you can add `\b` to the start of a block to indicate to arc that it is already formatted properly.
+- Some documentation can be declared in the docstring along with other locations. Please note that the docstring will *always* have lower priority than the other locations.
+- An `Arguments` sections is treated differently than other sections (refer to section below)
 
-Because description is the most common section you'd be likely to include on any subcommand, arc doesn't require that you include the header. If the docstring begins without a header, it's assumed to be the description. For example, the above docstring can be simplified to:
+
+## Argument Descriptions
+Command paramaters can be described in the documentation in two ways: Param metadata and in the function docstring.
+
+### Param Metadata
+Adding `description` to `Param()` will add it to the documentation as well
 ```py
-def hello(name: str):
-    """Command that greets someone
+from arc import CLI
+from arc.types import Param
 
-    # Arguments
-        name=<str>  The person to greet
-    """
-```
+cli = CLI()
 
-# Arguments Section Parsing
-arc can also parse a simple `Arguments` section of the docstring to provide better and more flexible documentation. This is disabled by default, can can be enabled with `config.parse_argument_help=True`. Keep in mind that once enabled, all commands with a `Arguments` section *must* conform to it's syntax, or an exception will be raised.
 
-## Argument Syntax
-```py
-'''
-# Arguments
-<argument-name>: <argument-description>
-'''
-```
-## Example
-```py
-@cli.command(short_args={"first": "f", "last": "f", "reverse": "r"})
-def hello(first: str, last: str, reverse: bool):
-    """Command that greets someone
+@cli.command("hello")
+def hello(name: str = Param(description="Person to say hello to")):
+    """Friendly greet someone"""
+    print(f"Hello, {name}!")
 
-    # Arguments
-      first: person's first name
-      last: person's last name
-      reverse: reverse the person's name
-      before printing it
-    """
+
+cli()
 ```
 ```
 $ python example.py help hello
 USAGE
-  cli hello --first <...> --last <...> [--reverse]
+    cli hello <name>
 
 DESCRIPTION
-  Command that greets someone
+    Friendly greet someone
 
 ARGUMENTS
-  --first (-f)       person's first name
-  --last (-l)        person's last name
-  --reverse (-r)     reverse the person's name
-                     before printing it
+    <name>  Person to say hello to
 ```
+
+### Arguments Section
+With the same effect as above, it can be added in a `Arguments` section of the function docstring
+```py
+from arc import CLI
+from arc.types import Param
+
+cli = CLI()
+
+
+@cli.command("hello")
+def hello(name: str):
+    """Friendly greet someone
+
+    # Arguments
+    name: Person to say hello to
+    """
+    print(f"Hello, {name}!")
+
+
+cli()
+```
+This will produce identical output to above. Note that if both are present the metadata takes priority.
+
