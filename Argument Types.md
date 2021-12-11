@@ -157,7 +157,9 @@ Same as above
 # Arc Types
 Arc provides a variety of additional types exported from the `arc.types` module:
 
-### `VarPositional`
+**Note**: Most custom arc types are usable as a valid arc paramater type and as a typical Python class. For example, you can create a [`SemVar`](#semver) object easily like so: `SemVer.parse('1.2.3')`. In some particular instances, a type can *only* be used as a argument type and not as a valid constructor. These types will be denoted with `🛇` following the type name.
+
+### `VarPositional` 🛇
 Because of some implementation details, arc does not support variardic `*args`. `VarPostional` acts as the equivelant type in arc.
 ```py
 from arc import CLI
@@ -176,7 +178,7 @@ $ python example.py var foo bar baz boo bill
 ```
 `VarPositional` is a collection type and so can be typed generically: `VarPositional[int]`
 
-### `VarKeyword`
+### `VarKeyword` 🛇
 Similar to above, arc does not support var-keyword `**kwargs`. `VarKeyword` acts as *its* equivelant.
 ```py
 from arc import CLI
@@ -201,6 +203,9 @@ Reference [Context](./Context.md) for details
 ### `Range`
 TODO
 
+### `SemVer`
+TODO
+
 ## File System Types
 
 ### `File`
@@ -215,14 +220,45 @@ Subclass of `ValidPath` but asserts that the path both exists and is a file
 Subclass of `ValidPath` but assets that the path both exists and is a directory
 
 ## Networking Types
-### `IpAddress`
-Can be either `IPv4Address` or `IPv6Address`
+### `IpAddress` 🛇
+Can be either `IPv4Address` or `IPv6Address`. Equivelant to `typing.Union[IPv4Address, IPv6Address]`
 ### `Url`
 Parses the strings input using `urllib.parse.urlparse`
 ### `HttpUrl`
 `Url` that asserts the scheme to be `http` or `https`
 ### `PostgresUrl`
 `Url` that asserts the scheme to be `postgresql` or `postgres`
+
+## Number Types
+Custom number types.
+- Note for any types that simply change the base of the input (like `Binary` or `Hex`), it is essentially equivelant to `int(v, base=<base>)`.
+### `Binary`
+Accepts integers as binary stings (`0101010110`).
+### `Oct`
+Accepts integers in base 8
+### `Hex`
+Accepts integers in base 16
+### `PositveInt`
+Enforces that the integer must be greater than 0
+### `NegativeInt`
+Enforces that the integer must be less than 0
+### `PositveFloat`
+Enforces that the float must be greater than 0
+### `NegativeFloat`
+Enforces that the float must be less than 0
+### `AnyNumber` 🛇
+Accepts floats, and integers in any base.
+
+## String Types
+### `Char`
+Enforces that the string can only be a single character long
+
+# Strict Types
+### `strictstr`
+### `strictint`
+### `strictfloat`
+### `stricturl`
+### `strictpath`
 
 # Custom Param Types
 When implementing your own types, you can make them compatible with arc by implementing the `__convert__()` class method. Arc will call this with the input from the command line, and you are expected to parse the input and return an instance of the type.
