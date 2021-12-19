@@ -158,6 +158,8 @@ Same as above
 Arc provides a variety of additional types exported from the `arc.types` module:
 
 **Note**: Most custom arc types are usable as a valid arc paramater type and as a typical Python class. For example, you can create a [`SemVar`](#semver) object easily like so: `SemVer.parse('1.2.3')`. In some particular instances, a type can *only* be used as a argument type and not as a valid constructor. These types will be denoted with `🛇` following the type name.
+### `Context`
+Gives you access to the current execution context instance which serves as a central data and functionality object
 
 ### `VarPositional` 🛇
 Because of some implementation details, arc does not support variardic `*args`. `VarPostional` acts as the equivelant type in arc.
@@ -197,8 +199,9 @@ $ python manage.py key --name Sean --age 20 --height 5,11
 ```
 `VarKeyword` can be typed generically to enforce a type of all the values, but not the keys as they must be all strings.
 
-### `Context`
-Reference [Context](./Context.md) for details
+### `State`
+Reference [State](./State.md) for details
+
 
 ### `Range`
 TODO
@@ -230,8 +233,7 @@ Parses the strings input using `urllib.parse.urlparse`
 `Url` that asserts the scheme to be `postgresql` or `postgres`
 
 ## Number Types
-Custom number types.
-- Note for any types that simply change the base of the input (like `Binary` or `Hex`), it is essentially equivelant to `int(v, base=<base>)`.
+> Note for any types that simply change the base of the input (like `Binary` or `Hex`), it is essentially equivelant to `int(v, base=<base>)`.
 ### `Binary`
 Accepts integers as binary stings (`0101010110`).
 ### `Oct`
@@ -292,7 +294,7 @@ cli()
 Some notes about custom types:
 - In additon to `value`, you can also add the following arguments to the signature (in the given order, but the names don't need to match):
   - `info`: Description of the provided type. Instance of `arc.types.TypeInfo`
-  - `state`: State that describes the current execution. Instance of `arc.execution_state.ExecutionState`.
+  - `ctx`: The current execution context. Instance of `arc.context.Context`
 
 - Any type that implements the `__exit__()` method will be treated as a context manager resouces and will be closed using that `__exit__()` method after the command completes it's execution.
 
