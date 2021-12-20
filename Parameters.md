@@ -98,7 +98,7 @@ Hello, hpesoJ! Hope you have a wonderful day!
 ### Arguments to `arc.Flag()`
 - `name: str`: The name that will be used the the param on the command line
 - `short: str`: A length-one string that will be used for the short-name of this option (`--help -> -h`)
-- `default: bool`: The default value for the param
+- `default: bool`: The default value for the param. Defaults to `False`
 - `description: str`: A string that documents the use / purpose of the parameter. Will be used in `--help` documentation
 - `callback: Callable`: a function which will be called with the parsed value from the command line
 
@@ -134,7 +134,7 @@ Hello, Joseph! Hope you have a wonderful day!
 ### Arguments to `arc.Count()`
 - `name: str`: The name that will be used the the param on the command line
 - `short: str`: A length-one string that will be used for the short-name of this option (`--help -> -h`)
-- `default: int`: Default value if the param is not present in the input.
+- `default: int`: Default value if the param is not present in the input. Defaults to `0`.
 - `description: str`: A string that documents the use / purpose of the parameter. Will be used in `--help` documentation
 - `callback: Callable`: a function which will be called with the parsed value from the command line
 
@@ -198,7 +198,7 @@ Invalid value for val2: not-a-number is not a valid integer
 
 Some note about types:
 - if a parameter does not specify a type, arc implicitly types it as `str`.
-- Reference [Argument Types](./Argument%20Types.md) for a comprehensive list of all supported types.
+- Reference [Parameter Types](./Parameter%20Types.md) for a comprehensive list of all supported types.
 
 
 

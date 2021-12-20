@@ -16,13 +16,13 @@ cli()
 ```
 
 ```
-$ python3 example.py state-example
+$ python example.py state-example
 1
 1
 ```
 Note that because the `State` type has a special meaning it will not be exposed to the external interface
 ```
-$ python3 example.py state-example --help
+$ python example.py state-example --help
 USAGE
     example.py state-example [--help] [--]
 
@@ -55,7 +55,7 @@ cli()
 ```
 
 ```
-$ python3 example.py foo:state-example
+$ python example.py foo:state-example
 5
 2
 ```
@@ -120,6 +120,6 @@ cli()
 
 
 ```
-$ python3 example.py punch
+$ python example.py punch
 ORA ORA, DIO
 ```

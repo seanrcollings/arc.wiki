@@ -42,7 +42,7 @@ cli()
 ```
 If you execute this, you should see something similar to:
 ```
-$ python3 example.py command
+$ python example.py command
 I'm executing before <------ before_example()
 I'm starting now  < ----------------
 Hello there! <---- the Command     | - around_example()

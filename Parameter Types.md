@@ -15,32 +15,110 @@ Since booleans have special meaning in arc (they imply a flag argument), the boo
 - strings: `'true'`, `'false'`, `'t`',` 'f'`, `yes`, `no`
 ### `bytes`
 Converted using `v.encode()`
+
 ### `list`
-Allows a list of comma-delimited elements as input
+Collection types (`list`, `set`, `tuple`) can be used to gather multiple values into a single parameter.
+When used as a positional parameter `list` acts similarly to `*args`
 ```py
-from arc import CLI
-cli = CLI()
+import arc
 
-@cli.subcommand()
-def list_type(numbers: list):
-    print(type(numbers))
-    print(numbers)
+@arc.command()
+def main(names: list = None):
+    if not names:
+        print("No names :(")
+    else:
+        for name in names:
+            print(name)
 
-cli()
+main()
 ```
 ```
-$ python3 example.py list-type 1,2,3
-<class 'list'>
-["1", "2", "3"]
+$ python example.py
+No names :(
+
+$ python example.py Jonathen Joseph Jotaro
+Jonathen
+Joseph
+Jotaro
 ```
->Collection Types can also be typed generically, which enables data conversion on each of their elements. Replace `list` with `list[int]` in the example above and then each item will be a integer, rather than a string. This works for `set` and `tuple` as well. If no sub-type is provided, `str` is assumed
+Because `list` can accept any number of values, you won't be able to add additional arguments after `names`. Any other positional arguments would have to come before `names`.
+
+When used as a option, it allows the option to be used multiple times:
+```py
+import arc
+
+@arc.command()
+def main(*, names: list = None):
+    if not names:
+        print("No names :(")
+    else:
+        for name in names:
+            print(name)
+
+main()
+```
+```
+$ python example.py
+No names :(
+
+$ python example.py --name Josuke --name Giorno --name Joylene
+Josuke
+Giorno
+Joylene
+```
+
+Collections can be sub-typed so that each item will be converted to the proper type:
+```py
+import arc
+
+@arc.command()
+def main(nums: list[int] = None):
+    if not names:
+        print("Provide some integers to sum up")
+    else:
+        total = 0
+        for val in nums:
+            total += val
+        print("The total is: ", total)
+
+main()
+```
+```
+$ python example.py 1 2 3 4 5 6 7 8 9
+The total is: 45
+```
 
 ### `set`
 Similar to `list`, but will filter out any non-unique elements.
-### `tuple`
-Similar to `list`, but immutable.
 
-> In conformance with PEP 484: when generically typed, `tuple[int, int]` enforces a size-2 tuple where both elements are an integer; `tuple[int, ...]` enforces that the element's type is integer, but may be arbitrarily sized.
+```py
+import arc
+
+@arc.command()
+def main(vals: set):
+    print("Unique values:")
+    print("\n".join(vals))
+
+main()
+```
+```
+$ python example.py 1 1 1 2 2 2 3 3 3 4 5
+Unique values:
+1
+2
+3
+4
+5
+```
+
+### `tuple`
+Similar to `list`, but with some additional functionality.
+
+According to PEP 484:
+- `tuple` represents an arbitrarily sized tuple of any type. This will functionally the same as `list`
+- `tuple[int, ...]` represents an arbitrarily sized tuple of integers. This will be functionality the same as `list[int]`
+- `tuple[int, int]` represents a size-two tuple of integers.
+
 
 ### `dict`
 Allows a list of comma-seperated key-value pairs. Can be typed generically on both keys and values.
@@ -56,7 +134,7 @@ def dict_type(numbers: dict[str, int]):
 cli()
 ```
 ```
-$ python3 example.py dict-type one=1,two=2,three=3
+$ python example.py dict-type one=1,two=2,three=3
 <class 'dict'>
 {'one': 1, 'two': 2, 'three': 3}
 ```
@@ -76,10 +154,10 @@ cli()
 ```
 
 ```
-$ python3 example.py union-type 5
+$ python example.py union-type 5
 <class 'int'>
 
-$ python3 example.py union-type somestring
+$ python example.py union-type somestring
 <class 'str'>
 ```
 arc will attempt to coerce the input into each type, from left to right. The first to succeed will be passed along to the command.
@@ -141,12 +219,12 @@ cli()
 ```
 Since red is a defined value on the `Color` enumeration, it is a valid argument value
 ```
-$ python3 example.py paint red
+$ python example.py paint red
 You painted the walls the bloodiest of reds
 ```
 Any other value will be considered invalid
 ```
-$ python3 example.py paint blue
+$ python example.py paint blue
 ERROR: Argument color must be one of: red, yellow, or green, but was blue.
 ```
 ### `ipaddress.IPv4Address`
@@ -161,47 +239,8 @@ Arc provides a variety of additional types exported from the `arc.types` module:
 ### `Context`
 Gives you access to the current execution context instance which serves as a central data and functionality object
 
-### `VarPositional` 🛇
-Because of some implementation details, arc does not support variardic `*args`. `VarPostional` acts as the equivelant type in arc.
-```py
-from arc import CLI
-from arc.types import VarPositional
-cli = CLI()
-
-@cli.subcommand()
-def var(words: VarPositional):
-    print(words)
-
-cli()
-```
-```
-$ python example.py var foo bar baz boo bill
-["foo", "bar", "baz", "boo", "bill"]
-```
-`VarPositional` is a collection type and so can be typed generically: `VarPositional[int]`
-
-### `VarKeyword` 🛇
-Similar to above, arc does not support var-keyword `**kwargs`. `VarKeyword` acts as *its* equivelant.
-```py
-from arc import CLI
-from arc.types import VarKeyword
-cli = CLI()
-
-@cli.subcommand()
-def key(stats: VarKeyword):
-    print(stats)
-
-cli()
-```
-```
-$ python manage.py key --name Sean --age 20 --height 5,11
-{'name': 'Sean', 'age': '20', 'height': '5,11'}
-```
-`VarKeyword` can be typed generically to enforce a type of all the values, but not the keys as they must be all strings.
-
 ### `State`
 Reference [State](./State.md) for details
-
 
 ### `Range`
 TODO
